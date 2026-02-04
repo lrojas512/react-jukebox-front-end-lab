@@ -15,7 +15,6 @@ function App() {
     const fetchTracks = async () => {
       try {
       const fetchedTracks = await trackService.index();
-
       if (fetchedTracks.err) {
         throw new Error(fetchedTracks.err);
       }

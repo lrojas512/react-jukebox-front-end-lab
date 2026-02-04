@@ -1,6 +1,6 @@
 import { Link} from "react-router-dom"
 
-const TrackList = (tracks=[],handlePlay,handleDelete) => {
+const TrackList = ({tracks=[],handlePlay,handleDelete}) => {
   return (
         <div className="sidebar-container"> 
           <h1>Track List</h1>

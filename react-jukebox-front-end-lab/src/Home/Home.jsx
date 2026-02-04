@@ -9,6 +9,7 @@ function Home ({
     playingTrack,
     handleDeleteTrack,
 }) {
+    console.log("Home tracks here",tracks)
     return (
         <>
             <Link to = "/add-track">
