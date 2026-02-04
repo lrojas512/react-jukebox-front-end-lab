@@ -1,6 +1,6 @@
 import { Link} from "react-router-dom"
 
-const TrackList = ({tracks=[],handlePlay,handleDelete}) => {
+const TrackList = ({tracks=[],handlePlay,handleDeleteTrack}) => {
   return (
         <div className="sidebar-container"> 
           <h1>Track List</h1>
@@ -13,9 +13,9 @@ const TrackList = ({tracks=[],handlePlay,handleDelete}) => {
                 return (
                   <li key={track._id}>
                     <h3>{track.title}</h3>
-                    <p>{track.length}</p>
-                    <p>{track.album}</p>
-                    <p>{track.artist}</p>
+                    <p>{track.length} minutes</p>
+                    <p>Album: {track.album}</p>
+                    <p>By {track.artist}</p>
 
                     <button onClick={() => handlePlay(track)}>
                       Play
@@ -23,7 +23,7 @@ const TrackList = ({tracks=[],handlePlay,handleDelete}) => {
                     <Link to={`/edit-track/${track._id}`}>
                       <button>Edit</button>
                     </Link>
-                    <button onClick={() => handleDelete(track._id)}>
+                    <button onClick={() => handleDeleteTrack(track._id)}>
                       Delete
                     </button>
                   </li>
