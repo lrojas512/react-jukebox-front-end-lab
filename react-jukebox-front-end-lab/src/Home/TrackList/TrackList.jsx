@@ -12,12 +12,15 @@ const TrackList = ({tracks=[],handlePlay,handleDeleteTrack}) => {
               {tracks.map((track) => {
                 return (
                   <li key={track._id}>
-                    <h3>{track.title}</h3>
-                    <p>{track.length} minutes</p>
-                    <p>Album: {track.album}</p>
-                    <p>By {track.artist}</p>
-
-                    <button onClick={() => handlePlay(track)}>
+                    <div className="track-info">
+                      <h3>{track.title}</h3>
+                      <p>{track.length} minutes</p>
+                      <p>Album: {track.album}</p>
+                      <p>By {track.artist}</p>
+                    </div>
+                    
+                    <div className="track-actions">
+                      <button onClick={() => handlePlay(track)}>
                       Play
                     </button>
                     <Link to={`/edit-track/${track._id}`}>
@@ -26,6 +29,7 @@ const TrackList = ({tracks=[],handlePlay,handleDeleteTrack}) => {
                     <button onClick={() => handleDeleteTrack(track._id)}>
                       Delete
                     </button>
+                    </div>
                   </li>
                 );
               })}
